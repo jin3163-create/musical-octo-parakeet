@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>알리고 추천템 모음</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --accent: #f59e0b;
+      --price: #e11d48;
+      --shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
+      --shadow-float: 0 4px 14px rgba(17, 24, 39, 0.14);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #181b22;
+        --card: #181b22;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #262b36;
+        --border-strong: #374151;
+        --accent: #fbbf24;
+        --price: #fb7185;
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px calc(76px + env(safe-area-inset-bottom));
+      min-width: 0;
+    }
+
+    /* 상단 프로필 카드 */
+    .profile-card {
+      position: relative;
+      margin: 12px 0 16px;
+      padding: 0 16px 20px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .profile-arc {
+      width: 108px;
+      height: 26px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      border-bottom-left-radius: 999px;
+      border-bottom-right-radius: 999px;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+
+    .profile-sub {
+      margin: 8px 0 14px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .sns-list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sns-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .sns-row svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* 검색창 */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 22px;
+      min-width: 0;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 38px 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--text);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-btn {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .search-btn svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    /* 구간 헤더 */
+    .group-section {
+      margin-bottom: 24px;
+      min-width: 0;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+
+    .toggle-btn {
+      min-height: 36px;
+      padding: 6px 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .toggle-btn:active {
+      opacity: 0.65;
+    }
+
+    /* 가로 스크롤 줄 (기본) */
+    .strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .strip .card {
+      flex: 0 0 116px;
+      width: 116px;
+      scroll-snap-align: start;
+    }
+
+    /* 펼쳐보기 그리드 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .strip .card {
+        flex: 0 0 132px;
+        width: 132px;
+      }
+    }
+
+    /* 상품 카드 */
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 1px 4px rgba(17, 24, 39, 0.04);
+      transition: transform 0.12s ease;
+      min-width: 0;
+    }
+
+    .card:active {
+      transform: scale(0.97);
+    }
+
+    .thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: keep-all;
+    }
+
+    .card-price {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--price);
+      letter-spacing: -0.2px;
+    }
+
+    /* 검색 결과 상태 */
+    .search-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      padding: 36px 16px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* 맨위로 플로팅 버튼 */
+    .top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .top-btn:active {
+      transform: scale(0.95);
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding: 14px 8px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="top">
+    <header class="profile-card">
+      <div class="profile-arc" aria-hidden="true"></div>
+      <h1 class="profile-name">알리고 쇼핑</h1>
+      <p class="profile-sub">제품 번호를 검색해주세요</p>
+      <div class="sns-list">
+        <a class="sns-row" href="https://www.instagram.com/alrigo_pick/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#E1306C" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4.2" stroke="#E1306C" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C"/>
+          </svg>
+          <span>@alrigo_pick · 인스타그램</span>
+        </a>
+        <a class="sns-row" href="https://www.tiktok.com/@mayaya656" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 3c.4 2.4 2 4.1 4.4 4.5v2.9c-1.6 0-3.1-.5-4.4-1.4v6.2a5.5 5.5 0 1 1-4.8-5.4v3a2.6 2.6 0 1 0 1.9 2.5V3H15Z" fill="currentColor"/>
+          </svg>
+          <span>@mayaya656 · 틱톡</span>
+        </a>
+        <a class="sns-row" href="https://www.youtube.com/@imoa0057" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/>
+            <path d="M10 9l5.5 3-5.5 3V9Z" fill="#FFFFFF"/>
+          </svg>
+          <span>알리고 TV · 유튜브</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          inputmode="search"
+          placeholder="번호나 상품명을 검색해 보세요 (예: 19, 마우스)"
+          aria-label="제품 번호 또는 상품명 검색"
+        />
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
+      </div>
+      <button id="searchBtn" class="search-btn" type="button" aria-label="검색">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7.5"/>
+          <path d="m20.5 20.5-4.2-4.2"/>
+        </svg>
+      </button>
+    </div>
+
+    <section id="content" aria-live="polite"></section>
+
+    <footer class="footer">
+      이 페이지는 쿠팡 파트너스 활동의 일환으로,<br />
+      이에 따른 일정액의 수수료를 제공받습니다.
+    </footer>
+  </main>
+
+  <button id="topBtn" class="top-btn" type="button" aria-label="맨위로 이동">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 5 4 15h16L12 5Z"/>
+    </svg>
+    <span>맨위로</span>
+  </button>
+
+  <script>
+    const PRODUCTS = [
+      { id: 19, title: "로지텍 G102IC 2세대 게이밍 유선마우스", price: "23,150원", img: "logitech_g102.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=6011227725", keywords: "마우스 게이밍 로지텍 g102" },
+      { id: 18, title: "불스원 Rain OK 에탄올 3in1 워셔액", price: "7,900원", img: "bullsone_washer.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=5749856293", keywords: "워셔액 자동차 불스원 발수" },
+      { id: 17, title: "이지뷰 플러스 김서림방지 안경닦이", price: "8,000원", img: "easyview_cloth.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=6439592471", keywords: "안경닦이 김서림 이지뷰 극세사" },
+      { id: 16, title: "설가드 자동차 스노우체인 케이블타이형", price: "14,980원", img: "seolguard_snowchain.png", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=9253247450", keywords: "스노우체인 설가드 자동차 눈길" },
+      { id: 15, title: "코멧 사선컷팅 테이프 클리너 리필", price: "10,890원", img: "comet_lintroller.png", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=7828230571", keywords: "돌돌이 테이프클리너 코멧 리필" },
+      { id: 14, title: "피에브 차량용 고체 탈취제", price: "33,900원", img: "pive_airfreshener.png", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=9682357268", keywords: "방향제 탈취제 피에브 차량용" },
+      { id: 13, title: "신지모루 LED 맥세이프 거치대", price: "18,900원", img: "sinjimoru_magsafe.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=8829849124", keywords: "거치대 맥세이프 신지모루 충전" },
+      { id: 12, title: "더클래스 안티포그 김서림 방지제", price: "9,900원", img: "theclass_antifog.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=6976280145", keywords: "김서림 더클래스 유리세정 자동차" },
+      { id: 11, title: "콜로닐 워터스탑 신발 방수 스프레이", price: "11,870원", img: "collonil_spray.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=7434490441", keywords: "방수스프레이 콜로닐 신발 운동화" },
+      { id: 10, title: "키친아트 솔리드 전기주전자", price: "9,900원", img: "kitchenart_kettle.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=54610901", keywords: "전기포트 주전자 키친아트 커피포트" },
+      { id: 9, title: "해피데이 따뜻해 포켓용 핫팩 100g", price: "14,370원", img: "happyday_hotpack.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=9032104227", keywords: "핫팩 해피데이 손난로 겨울" },
+      { id: 8, title: "홈플래닛 초음파 가습기 4L", price: "23,690원", img: "homeplanet_humidifier.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=324788226", keywords: "가습기 홈플래닛 초음파 4L" },
+      { id: 7, title: "필립스 보풀제거기 GC-026", price: "10,900원", img: "philips_lint.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=4947594003", keywords: "보풀제거기 필립스 니트 옷" },
+      { id: 6, title: "프리라벨 무선 차량용 청소기 에어건", price: "26,900원", img: "car_vacuum.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=8409565251", keywords: "차량용청소기 에어건 프리라벨 무선" },
+      { id: 5, title: "한일의료기 탄소열선 전기요", price: "27,900원", img: "electric_mat.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=9150828084", keywords: "전기요 한일의료기 탄소열선 캠핑" },
+      { id: 4, title: "주야겸용 스마트 전자찌 12개 세트", price: "로켓배송 특가", img: "float.jpg", url: "https://link.coupang.com/a/jroW1dmbpQ", keywords: "전자찌 낚시 붕어낚시" },
+      { id: 3, title: "알로코리아 알밤 손난로 보조배터리", price: "22,900원", img: "albam.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=8369854157", keywords: "손난로 보조배터리 알밤 알로코리아" },
+      { id: 2, title: "포첸 2단 쿼츠 미니 히터", price: "11,900원", img: "pochen.jpg", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=6773488903", keywords: "미니히터 난로 포첸 전기난로" },
+      { id: 1, title: "K2 세이프티 버닝 넥워머", price: "13,900원", img: "k2.png", url: "https://link.coupang.com/re/AFFSDP?lptag=AF8485167&pageKey=8987057902", keywords: "넥워머 넥게이터 k2 방한" }
+    ];
+
+    const expandedGroups = new Set();
+    const contentEl = document.getElementById("content");
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const searchBtn = document.getElementById("searchBtn");
+    const topBtn = document.getElementById("topBtn");
+
+    function createCardHTML(item) {
+      return `
+        <a class="card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+          <div class="thumb">
+            <img src="${item.img}" alt="${item.id}번 ${item.title}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${item.id}.${item.title}</h3>
+            <div class="card-price">${item.price}</div>
+          </div>
+        </a>
+      `;
+    }
+
+    function buildGroups(items) {
+      const sorted = [...items].sort((a, b) => b.id - a.id);
+      const buckets = new Map();
+      for (const item of sorted) {
+        const start = item.id === 1 ? 1 : Math.floor((item.id - 1) / 10) * 10 + 1;
+        const key = start;
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key).push(item);
+      }
+      return Array.from(buckets.entries())
+        .sort((a, b) => b[0] - a[0])
+        .map(([start, list]) => {
+          const minId = Math.min(...list.map(x => x.id));
+          const maxId = Math.max(...list.map(x => x.id));
+          return {
+            key: `${minId}-${maxId}`,
+            label: `[${minId}-${maxId}번] 펼쳐보기 클릭`,
+            items: list
+          };
+        });
+    }
+
+    function render() {
+      const raw = searchInput.value.trim();
+      clearBtn.classList.toggle("visible", raw.length > 0);
+
+      if (raw) {
+        const q = raw.toLowerCase().replace(/번$/g, "").trim();
+        const isNum = /^\d+$/.test(q);
+        let matched = PRODUCTS.filter(p => {
+          if (isNum) {
+            return String(p.id) === q || String(p.id).includes(q);
+          }
+          const hay = `${p.id} ${p.title} ${p.keywords}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (isNum) {
+          matched.sort((a, b) => {
+            const aExact = String(a.id) === q ? 0 : 1;
+            const bExact = String(b.id) === q ? 0 : 1;
+            if (aExact !== bExact) return aExact - bExact;
+            return b.id - a.id;
+          });
+        }
+
+        if (matched.length === 0) {
+          contentEl.innerHTML = `
+            <div class="search-status">
+              <span>'${raw.replace(/</g, "&lt;")}' 검색 결과 0개</span>
+            </div>
+            <div class="empty-state">
+              찾으시는 번호나 상품이 없어요.<br />
+              번호(1~19)나 다른 키워드로 다시 검색해 보세요.
+            </div>
+          `;
+          return;
+        }
+
+        contentEl.innerHTML = `
+          <div class="search-status">
+            <span>검색 결과 <strong>${matched.length}개</strong></span>
+          </div>
+          <div class="grid">
+            ${matched.map(createCardHTML).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      const groups = buildGroups(PRODUCTS);
+      contentEl.innerHTML = groups.map(group => {
+        const isOpen = expandedGroups.has(group.key);
+        return `
+          <section class="group-section">
+            <div class="group-header">
+              <h2 class="group-title">${group.label} <span aria-hidden="true">→</span></h2>
+              <button class="toggle-btn" type="button" data-group="${group.key}">
+                ${isOpen ? "접기" : "펼쳐보기"}
+              </button>
+            </div>
+            <div class="${isOpen ? "grid" : "strip"}">
+              ${group.items.map(createCardHTML).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    contentEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".toggle-btn");
+      if (!btn) return;
+      const key = btn.dataset.group;
+      if (expandedGroups.has(key)) {
+        expandedGroups.delete(key);
+      } else {
+        expandedGroups.add(key);
+      }
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    searchBtn.addEventListener("click", () => {
+      render();
+      searchInput.focus();
+    });
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      render();
+      searchInput.focus();
+    });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    render();
+  </script>
+</body>
+</html>
