@@ -57,64 +57,220 @@
       min-width: 0;
     }
 
-    /* 상단 프로필 카드 */
-    .profile-card {
-      position: relative;
-      margin: 12px 0 16px;
-      padding: 0 16px 20px;
-      border-radius: 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      text-align: center;
-      overflow: hidden;
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
-    .profile-arc {
-      width: 108px;
-      height: 26px;
-      margin: 0 auto 12px;
-      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
-      border-bottom-left-radius: 999px;
-      border-bottom-right-radius: 999px;
+    /* 상단 슬림 헤더 */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 8px;
+      margin: 0 0 14px;
+      padding: 14px 2px 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .profile-name {
+    .top-title {
       margin: 0;
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.3px;
       color: var(--text);
     }
 
-    .profile-sub {
-      margin: 8px 0 14px;
-      font-size: 15px;
-      font-weight: 500;
+    .top-desc {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      color: var(--muted);
+    }
+
+    /* 원터치 바로가기 구역 */
+    .quick-block {
+      margin-bottom: 22px;
+      min-width: 0;
+    }
+
+    .block-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
       color: var(--text);
     }
 
-    .sns-list {
+    .block-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .block-head .block-title {
+      margin-bottom: 0;
+    }
+
+    .block-hint {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* 최근 추천템 큰 카드 */
+    .recent-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .recent-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .recent-card {
+      flex: 0 0 164px;
+      width: 164px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .sns-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13.5px;
-      color: var(--muted);
-      font-weight: 500;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
       text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      scroll-snap-align: start;
+      transition: transform 0.12s ease;
+      min-width: 0;
     }
 
-    .sns-row svg {
-      width: 17px;
-      height: 17px;
+    .recent-card:active {
+      transform: scale(0.97);
+    }
+
+    .recent-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .recent-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .num-tag {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #111827;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.2px;
+      box-shadow: 0 1px 4px rgba(17, 24, 39, 0.18);
+    }
+
+    .recent-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 9px 10px 10px;
+      min-width: 0;
+    }
+
+    .recent-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: keep-all;
+    }
+
+    .recent-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--price);
+      letter-spacing: -0.2px;
+    }
+
+    .recent-cta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #111827;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .recent-cta svg {
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
+    }
+
+    /* 전체 번호 직행 버튼 */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .num-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.1s ease;
+    }
+
+    .num-btn.is-recent {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #111827;
+    }
+
+    .num-btn:active {
+      transform: scale(0.95);
     }
 
     /* 검색창 */
@@ -272,6 +428,14 @@
         flex: 0 0 132px;
         width: 132px;
       }
+      .recent-card {
+        flex: 0 0 188px;
+        width: 188px;
+      }
+      .num-grid {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 10px;
+      }
     }
 
     /* 상품 카드 */
@@ -379,6 +543,16 @@
       font-weight: 700;
       cursor: pointer;
       z-index: 20;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .top-btn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
 
     .top-btn:active {
@@ -387,45 +561,74 @@
 
     .footer {
       margin-top: 26px;
-      padding: 14px 8px 0;
+      padding: 16px 8px 0;
       border-top: 1px solid var(--border);
       text-align: center;
       font-size: 11.5px;
       line-height: 1.5;
       color: var(--muted);
     }
+
+    .sns-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .sns-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.1s ease;
+    }
+
+    .sns-chip svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .sns-chip:active {
+      transform: scale(0.96);
+    }
+
+    .footer-note {
+      margin: 0;
+    }
   </style>
 </head>
 <body>
   <main class="wrap" id="top">
-    <header class="profile-card">
-      <div class="profile-arc" aria-hidden="true"></div>
-      <h1 class="profile-name">알리고 쇼핑</h1>
-      <p class="profile-sub">제품 번호를 검색해주세요</p>
-      <div class="sns-list">
-        <a class="sns-row" href="https://www.instagram.com/alrigo_pick/" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#E1306C" stroke-width="2"/>
-            <circle cx="12" cy="12" r="4.2" stroke="#E1306C" stroke-width="2"/>
-            <circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C"/>
-          </svg>
-          <span>@alrigo_pick · 인스타그램</span>
-        </a>
-        <a class="sns-row" href="https://www.tiktok.com/@mayaya656" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M15 3c.4 2.4 2 4.1 4.4 4.5v2.9c-1.6 0-3.1-.5-4.4-1.4v6.2a5.5 5.5 0 1 1-4.8-5.4v3a2.6 2.6 0 1 0 1.9 2.5V3H15Z" fill="currentColor"/>
-          </svg>
-          <span>@mayaya656 · 틱톡</span>
-        </a>
-        <a class="sns-row" href="https://www.youtube.com/@imoa0057" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/>
-            <path d="M10 9l5.5 3-5.5 3V9Z" fill="#FFFFFF"/>
-          </svg>
-          <span>알리고 TV · 유튜브</span>
-        </a>
-      </div>
+    <header class="top-bar">
+      <h1 class="top-title">알리고 추천템</h1>
+      <p class="top-desc">· 번호만 누르면 쿠팡으로 바로 연결됩니다</p>
     </header>
+
+    <div id="quickBlocks">
+      <section class="quick-block" aria-labelledby="recentTitle">
+        <h2 class="block-title" id="recentTitle">최근 추천템</h2>
+        <div class="recent-strip" id="recentStrip"></div>
+      </section>
+
+      <section class="quick-block" aria-labelledby="numTitle">
+        <div class="block-head">
+          <h2 class="block-title" id="numTitle">번호 바로가기</h2>
+          <span class="block-hint">영상에서 본 번호를 누르세요</span>
+        </div>
+        <div class="num-grid" id="numGrid"></div>
+      </section>
+    </div>
 
     <div class="search-box">
       <div class="search-input-wrap">
@@ -434,7 +637,7 @@
           class="search-input"
           type="search"
           inputmode="search"
-          placeholder="번호나 상품명을 검색해 보세요 (예: 19, 마우스)"
+          placeholder="번호나 상품명 검색 (예: 24, 마우스)"
           aria-label="제품 번호 또는 상품명 검색"
         />
         <button id="clearBtn" class="clear-btn" type="button" aria-label="검색어 지우기">×</button>
@@ -450,8 +653,33 @@
     <section id="content" aria-live="polite"></section>
 
     <footer class="footer">
-      이 페이지는 쿠팡 파트너스 활동의 일환으로,<br />
-      이에 따른 일정액의 수수료를 제공받습니다.
+      <nav class="sns-list" aria-label="알리고 채널">
+        <a class="sns-chip" href="https://www.instagram.com/alrigo_pick/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @alrigo_pick">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="#E1306C" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4.2" stroke="#E1306C" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C"/>
+          </svg>
+          <span>인스타그램</span>
+        </a>
+        <a class="sns-chip" href="https://www.tiktok.com/@mayaya656" target="_blank" rel="noopener noreferrer" aria-label="틱톡 @mayaya656">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 3c.4 2.4 2 4.1 4.4 4.5v2.9c-1.6 0-3.1-.5-4.4-1.4v6.2a5.5 5.5 0 1 1-4.8-5.4v3a2.6 2.6 0 1 0 1.9 2.5V3H15Z" fill="currentColor"/>
+          </svg>
+          <span>틱톡</span>
+        </a>
+        <a class="sns-chip" href="https://www.youtube.com/@imoa0057" target="_blank" rel="noopener noreferrer" aria-label="유튜브 알리고 TV">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/>
+            <path d="M10 9l5.5 3-5.5 3V9Z" fill="#FFFFFF"/>
+          </svg>
+          <span>유튜브</span>
+        </a>
+      </nav>
+      <p class="footer-note">
+        이 페이지는 쿠팡 파트너스 활동의 일환으로,<br />
+        이에 따른 일정액의 수수료를 제공받습니다.
+      </p>
     </footer>
   </main>
 
@@ -497,10 +725,18 @@
     const clearBtn = document.getElementById("clearBtn");
     const searchBtn = document.getElementById("searchBtn");
     const topBtn = document.getElementById("topBtn");
+    const quickBlocks = document.getElementById("quickBlocks");
+    const recentStrip = document.getElementById("recentStrip");
+    const numGrid = document.getElementById("numGrid");
+
+    const RECENT_COUNT = 4;
+    const sortedDesc = [...PRODUCTS].sort((a, b) => b.id - a.id);
+    const recentItems = sortedDesc.slice(0, RECENT_COUNT);
+    const recentIdSet = new Set(recentItems.map(p => p.id));
 
     function createCardHTML(item) {
       return `
-        <a class="card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+        <a class="card" href="${item.url}">
           <div class="thumb">
             <img src="${item.img}" alt="${item.id}번 ${item.title}" loading="lazy" />
           </div>
@@ -510,6 +746,33 @@
           </div>
         </a>
       `;
+    }
+
+    function createRecentHTML(item) {
+      return `
+        <a class="recent-card" href="${item.url}" aria-label="${item.id}번 ${item.title} 쿠팡으로 바로가기">
+          <div class="recent-thumb">
+            <img src="${item.img}" alt="${item.id}번 ${item.title}" />
+            <span class="num-tag">${item.id}번</span>
+          </div>
+          <div class="recent-body">
+            <div class="recent-title">${item.title}</div>
+            <div class="recent-price">${item.price}</div>
+            <div class="recent-cta">
+              쿠팡 바로가기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h13" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    function createNumBtnHTML(item) {
+      const isRecent = recentIdSet.has(item.id) ? " is-recent" : "";
+      return `<a class="num-btn${isRecent}" href="${item.url}" aria-label="${item.id}번 ${item.title} 쿠팡으로 바로가기">${item.id}번</a>`;
     }
 
     function buildGroups(items) {
@@ -537,6 +800,7 @@
     function render() {
       const raw = searchInput.value.trim();
       clearBtn.classList.toggle("visible", raw.length > 0);
+      quickBlocks.hidden = raw.length > 0;
 
       if (raw) {
         const q = raw.toLowerCase().replace(/번$/g, "").trim();
@@ -628,7 +892,16 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    function updateTopBtn() {
+      topBtn.classList.toggle("show", window.scrollY > 240);
+    }
+    window.addEventListener("scroll", updateTopBtn, { passive: true });
+
+    recentStrip.innerHTML = recentItems.map(createRecentHTML).join("");
+    numGrid.innerHTML = sortedDesc.map(createNumBtnHTML).join("");
+
     render();
+    updateTopBtn();
   </script>
 </body>
 </html>
