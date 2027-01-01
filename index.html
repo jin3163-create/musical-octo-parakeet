@@ -89,6 +89,51 @@
       color: var(--muted);
     }
 
+    /* 2027 붕어달력 배너 */
+    .cal-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0 0 20px;
+      padding: 14px 16px;
+      min-height: 62px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0d3b4f 0%, #0f5257 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease;
+      min-width: 0;
+    }
+
+    .cal-banner:active {
+      transform: scale(0.985);
+    }
+
+    .cal-banner-main {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .cal-banner-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.1px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .cal-banner {
+        background: linear-gradient(135deg, #0e3d4f 0%, #10565a 100%);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+    }
+
     /* 원터치 바로가기 구역 */
     .quick-block {
       margin-bottom: 22px;
@@ -614,6 +659,11 @@
       <h1 class="top-title">알리고 추천템</h1>
       <p class="top-desc">· 번호만 누르면 쿠팡으로 바로 연결됩니다</p>
     </header>
+
+    <a class="cal-banner" href="https://litt.ly/bungsaeng" target="_blank" rel="noopener">
+      <span class="cal-banner-main">🐟 2027 붕어달력 무료 맛보기판 받기 (4쪽 PDF)</span>
+      <span class="cal-banner-sub">로그인 없이 바로 다운로드 · 양력/음력/24절기/수온/수초 정리</span>
+    </a>
 
     <div id="quickBlocks">
       <section class="quick-block" aria-labelledby="recentTitle">
